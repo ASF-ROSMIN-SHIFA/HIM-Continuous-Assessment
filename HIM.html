@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mediplus Clinical Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-brand"><img src="mediplus-logo.jpeg" alt="Mediplus Logo"><span>Mediplus</span></div>
+        <ul class="sidebar-menu">
+            <li class="menu-item active" data-target="dashboard"><span class="menu-icon">▦</span><span>Dashboard</span></li>
+            <li class="menu-item" data-target="patient-records"><span class="menu-icon">✚</span><span>Patient Records</span></li>
+            <li class="menu-item" data-target="clinical-management"><span class="menu-icon">☤</span><span>Clinical Management</span></li>
+            <li class="menu-item" data-target="payment-info"><span class="menu-icon">◈</span><span>Payment Info</span></li>
+            <li class="menu-item" data-target="medical-records-view"><span class="menu-icon">▤</span><span>Medical Records</span></li>
+            <li class="menu-item" data-target="settings"><span class="menu-icon">⚙</span><span>Settings</span></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        
+        <div id="dashboard" class="content-section active">
+            <div class="welcome-box">
+                <h2>Welcome Back, Medical Officer</h2>
+                <p>System Date: <span id="systemDateNode" class="highlight-text">-</span></p>
+            </div>
+            
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <h3>Average Pulse</h3>
+                    <div class="metric-value">74 <span class="unit">bpm</span></div>
+                </div>
+                <div class="metric-card">
+                    <h3>Total Patient Logs</h3>
+                    <div class="metric-value" id="totalPatientsCount">0</div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-dummy-box">
+                    <h4>Patient Visits (Trend Analysis)</h4>
+                    <div class="mock-chart-bars">
+                        <div style="height: 60%"><span>Mon</span></div>
+                        <div style="height: 85%"><span>Tue</span></div>
+                        <div style="height: 40%"><span>Wed</span></div>
+                        <div style="height: 95%"><span>Thu</span></div>
+                        <div style="height: 70%"><span>Fri</span></div>
+                    </div>
+                </div>
+                <div class="chart-dummy-box">
+                    <h4>Donations by Blood Group</h4>
+                    <div class="mock-pie-chart">
+                        <div class="pie-slice o-pos">O+ (40%)</div>
+                        <div class="pie-slice a-pos">A+ (30%)</div>
+                        <div class="pie-slice b-pos">B+ (20%)</div>
+                        <div class="pie-slice other">Other (10%)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="patient-records" class="content-section">
+            <h2>New Patient Registration</h2>
+            <form id="patientForm" class="two-partition-form">
+                <div class="form-partition">
+                    <h3>1. Personal Identification</h3>
+                    <div class="form-group">
+                        <label>National Identity Card (NIC) *</label>
+                        <input type="text" id="pNic" required placeholder="e.g. 855420159V or 198554200159">
+                        <span id="nicWarning" class="field-warn"></span>
+                    </div>
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="pName" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Age *</label>
+                            <input type="number" id="pAge" required readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Date of Birth *</label>
+                            <input type="date" id="pDob" required readonly>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Gender *</label>
+                            <input type="text" id="pGender" required readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Blood Group *</label>
+                            <select id="pBlood" required>
+                                <option value="O+">O+</option><option value="O-">O-</option>
+                                <option value="A+">A+</option><option value="A-">A-</option>
+                                <option value="B+">B+</option><option value="B-">B-</option>
+                                <option value="AB+">AB+</option><option value="AB-">AB-</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Marital Status</label>
+                        <select id="pMarital">
+                            <option value="Single">Single</option>
+                            <option value="Married">Married</option>
+                            <option value="Widowed">Widowed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Address</label>
+                        <input type="text" id="pAddress">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" id="pPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="pEmail">
+                    </div>
+                </div>
+
+                <div class="form-partition">
+                    <h3>2. Emergency & Metadata</h3>
+                    <div class="form-group">
+                        <label>Emergency Contact Name *</label>
+                        <input type="text" id="pEmergencyName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Emergency Contact Number *</label>
+                        <input type="tel" id="pEmergencyPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Relationship to Emergency Contact *</label>
+                        <input type="text" id="pEmergencyRel" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Occupation (Optional)</label>
+                        <input type="text" id="pOccupation">
+                    </div>
+                    <div class="form-group">
+                        <label>Nationality (Optional)</label>
+                        <input type="text" id="pNationality" value="Sri Lankan">
+                    </div>
+                    <button type="submit" class="btn btn-save" style="margin-top: 30px;">Save Patient Record</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="clinical-management" class="content-section">
+            <h2>Clinical Workspace Management</h2>
+            <div class="clinical-accordion">
+                <div class="accordion-group">
+                    <h4>⚠️ Problem List</h4>
+                    <div class="form-row">
+                        <input type="text" id="cDisease" placeholder="Disease Name">
+                        <input type="date" id="cDiagDate" placeholder="Diagnosis Date">
+                        <select id="cSeverity"><option>Low</option><option>Moderate</option><option>High</option></select>
+                        <select id="cStatus"><option>Active</option><option>Resolved</option></select>
+                    </div>
+                    <input type="text" id="cProblemNotes" placeholder="Notes..." style="margin-top:8px; width:100%;">
+                </div>
+
+                <div class="accordion-group">
+                    <h4>📜 Medical History</h4>
+                    <input type="text" id="cMedConditions" placeholder="Medical Conditions (Comma separated)">
+                    <input type="text" id="cSurgeries" placeholder="Surgeries Record">
+                    <input type="text" id="cAllergies" placeholder="Allergies (e.g. Penicillin)">
+                    <input type="text" id="cMedications" placeholder="Current Medications">
+                    <input type="text" id="cFamilyHist" placeholder="Family History Profile">
+                </div>
+
+                <div class="accordion-group">
+                    <h4>🧪 Lab Center</h4>
+                    <div class="form-row">
+                        <input type="text" id="cLabTest" placeholder="Lab Test Name">
+                        <input type="date" id="cLabDate">
+                        <input type="text" id="cLabResults" placeholder="Results / Metrics">
+                        <select id="cLabStatus"><option>Pending</option><option>Finalized</option></select>
+                    </div>
+                    <label style="margin-top:10px; display:block; font-size:12px;">Upload Digital Report:</label>
+                    <input type="file" id="cLabFile" style="border:none; padding:5px 0;">
+                </div>
+
+                <div class="accordion-group">
+                    <h4>💉 Treatment Panel</h4>
+                    <input type="text" id="cTxPlan" placeholder="Treatment Plan Protocol">
+                    <div class="form-row" style="margin-top:8px;">
+                        <input type="text" id="cTxDoctor" placeholder="Assigned Doctor">
+                        <input type="text" id="cTxPrescription" placeholder="Prescription Matrix">
+                        <input type="date" id="cTxFollowUp">
+                        <select id="cTxStatus"><option>Ongoing</option><option>Completed</option></select>
+                    </div>
+                    <textarea id="cTxNotes" placeholder="Treatment Notes..." style="margin-top:8px; width:100%; height:60px; border-radius:6px; border:1px solid #cbd5e1; padding:8px; font-family:inherit;"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div id="payment-info" class="content-section">
+            <h2>Payment Billing Ledger</h2>
+            <div class="billing-card">
+                <div class="form-group">
+                    <label>Total Itemized Charges (LKR)</label>
+                    <input type="number" id="payCharges" value="0.00">
+                </div>
+                <div class="form-group">
+                    <label>Total Paid Amount (LKR)</label>
+                    <input type="number" id="payPayments" value="0.00">
+                </div>
+                <div class="form-group">
+                    <label>Insurance Provider Details</label>
+                    <input type="text" id="payInsurance" placeholder="Policy Provider / ID numbers">
+                </div>
+            </div>
+        </div>
+
+        <div id="medical-records-view" class="content-section">
+            <h2>Master Medical Repository</h2>
+            <div class="search-bar-container">
+                <input type="text" id="patientSearchInput" placeholder="🔍 Search patients by Name or NIC...">
+            </div>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Patient Identity</th>
+                            <th>Contact & Emergency</th>
+                            <th>Clinical Summary</th>
+                            <th>Billing & Lab</th>
+                            <th>Timeline Details</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clinicalRecordsTableBody">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="settings" class="content-section">
+            <h2>System Settings</h2>
+            <div class="settings-box">
+                <h4>👤 User Profile</h4>
+                <p>Logged in as: <strong>Admin Officer</strong></p>
+                <hr style="border: 0; border-top:1px solid #cbd5e1; margin:15px 0;">
+                <h4>🔐 System Security</h4>
+                <button class="btn" style="background-color: var(--text)">Rotate Encryption Keys</button>
+                <hr style="border: 0; border-top:1px solid #cbd5e1; margin:15px 0;">
+                <h4>🌐 Localization Language</h4>
+                <select style="max-width:200px;"><option>English (UK)</option><option>Sinhala</option><option>Tamil</option></select>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="editModal" class="modal">
+        <div class="modal-content modal-large">
+            <h3 id="modalTitle">Modify Patient Record Data</h3>
+
+            <div class="modal-grid">
+                <div class="form-group">
+                    <label>Patient ID</label><input type="text" id="editId" readonly>
+                </div>
+                <div class="form-group">
+                    <label>NIC</label><input type="text" id="editNic">
+                </div>
+                <div class="form-group">
+                    <label>Full Name</label><input type="text" id="editName">
+                </div>
+                <div class="form-group">
+                    <label>Age</label><input type="number" id="editAge">
+                </div>
+                <div class="form-group">
+                    <label>Date of Birth</label><input type="date" id="editDob">
+                </div>
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select id="editGender"><option>Male</option><option>Female</option></select>
+                </div>
+                <div class="form-group">
+                    <label>Blood Group</label>
+                    <select id="editBloodGroup">
+                        <option>O+</option><option>O-</option><option>A+</option><option>A-</option>
+                        <option>B+</option><option>B-</option><option>AB+</option><option>AB-</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Marital Status</label>
+                    <select id="editMaritalStatus"><option>Single</option><option>Married</option><option>Widowed</option></select>
+                </div>
+                <div class="form-group full-span">
+                    <label>Address</label><input type="text" id="editAddress">
+                </div>
+                <div class="form-group">
+                    <label>Phone</label><input type="tel" id="editPhone">
+                </div>
+                <div class="form-group">
+                    <label>Email</label><input type="email" id="editEmail">
+                </div>
+                <div class="form-group">
+                    <label>Occupation</label><input type="text" id="editOccupation">
+                </div>
+                <div class="form-group">
+                    <label>Nationality</label><input type="text" id="editNationality">
+                </div>
+                <div class="form-group">
+                    <label>Emergency Contact Name</label><input type="text" id="editEmergencyName">
+                </div>
+                <div class="form-group">
+                    <label>Emergency Contact Number</label><input type="tel" id="editEmergencyPhone">
+                </div>
+                <div class="form-group">
+                    <label>Emergency Relationship</label><input type="text" id="editEmergencyRel">
+                </div>
+                <div class="form-group">
+                    <label>Acuity</label>
+                    <select id="editAcuity"><option>Low</option><option>Moderate</option><option>High</option></select>
+                </div>
+                <div class="form-group">
+                    <label>Diagnosis</label><input type="text" id="editDiagnosis">
+                </div>
+                <div class="form-group">
+                    <label>Location</label><input type="text" id="editLocation">
+                </div>
+                <div class="form-group">
+                    <label>Surgical History</label><input type="text" id="editSurgical">
+                </div>
+                <div class="form-group">
+                    <label>Family History</label><input type="text" id="editFamily">
+                </div>
+                <div class="form-group">
+                    <label>Allergies</label><input type="text" id="editAllergies">
+                </div>
+                <div class="form-group">
+                    <label>Lab Name</label><input type="text" id="editLabName">
+                </div>
+                <div class="form-group">
+                    <label>Lab Value</label><input type="text" id="editLabValue">
+                </div>
+                <div class="form-group">
+                    <label>Lab Status</label>
+                    <select id="editLabStatus"><option>Pending</option><option>Finalized</option></select>
+                </div>
+                <div class="form-group">
+                    <label>Admission Date</label><input type="date" id="editAdmDate">
+                </div>
+                <div class="form-group">
+                    <label>Discharge Date</label><input type="text" id="editDisDate" placeholder="YYYY-MM-DD or Ongoing">
+                </div>
+                <div class="form-group">
+                    <label>Total Charges (LKR)</label><input type="number" id="editCharges">
+                </div>
+                <div class="form-group">
+                    <label>Total Paid (LKR)</label><input type="number" id="editPayments">
+                </div>
+                <div class="form-group full-span">
+                    <label>Insurance Details</label><input type="text" id="editInsurance">
+                </div>
+            </div>
+
+            <div style="display:flex; gap:10px; justify-content: flex-end; margin-top:20px;">
+                <button class="btn" style="background-color:#64748b;" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-save" id="saveModalBtn">Save All Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="viewModal" class="modal">
+        <div class="modal-content modal-large">
+            <h3>Patient Full Record View</h3>
+            <div id="viewRecordDetails" class="record-view-grid"></div>
+            <div style="display:flex; gap:10px; justify-content: flex-end; margin-top:20px;">
+                <button class="btn" style="background-color:#64748b;" onclick="closeViewModal()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
